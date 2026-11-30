@@ -23,7 +23,7 @@ The AI takes over about 70–80% of that: the **text, numbers and content** chec
    - Recompute every calculation said, subtitled or shown (percentages, flow rates, acreage, cost, yield, profit).
    - Check that percentage breakdowns add up to 100%.
    - Check units (L/hr, HP, inch, feet, acre, ₹/kg) and that a table matches what is said.
-   - Sense-check claims against a known source. Do not "correct" the expert: flag them as CONTENT CHECK for the subject expert, and show the working.
+   - Sense-check claims against a known source. Do not "correct" the expert: post them as a `[CONTENT CHECK]` comment for the subject expert, with the working in one line.
 3. **Repetition and flow**
    - Within a video: the same point made twice (e.g., at 4:00 and again at 7:00). Give both timecodes and suggest which one to trim.
    - Fumbles, restarts and filler the editor left in (look for duplicated phrases in the transcript).
@@ -39,12 +39,47 @@ The AI takes over about 70–80% of that: the **text, numbers and content** chec
 **Humans (Vaishnavi / Akash / Santosh) — leave to them, mention in the summary only**
 - B-roll choice and quality, overall packaging and feel, pacing and audio feel, whether CC is present and enabled, final sign-off.
 
-## Comment format
-- Post as **Pritam AI**, one comment per issue, pinned to the exact timecode.
-- Start each comment with a tag so humans can filter: `[SUBTITLE]` `[NUMBERS]` `[REPEAT]` `[CONTENT CHECK]` `[GRAPHICS]` `[AUDIO-TECH]` `[MODULE]`, plus a severity: **Must-fix** (wrong fact or number, mistranslation, broken audio), **Should-fix** (readability, clash, repeat), **Nit**.
-- Structure: what's wrong → evidence (what the audio, poster or subtitle says) → suggested fix with ready-to-paste text.
-- Example: `[SUBTITLE][Must-fix] The audio says this 1% is salty water (खारा पानी); the subtitle says "freshwater". Poster: Saltwater lakes 0.9%. Fix: "Around 1% is salty water in inland lakes and ponds, which we can't use."`
-- Module-level findings go on the later video, and the comment names the earlier video and its timecode.
+## How the comments must read
+Every comment has two parts: a **tag prefix** so the team can filter, then a **short human note** written like an experienced editor leaving a quick note for the video editor. The editor is looking at the same frame, so the note only has to say what's off and what to change, with enough context to act on it. Short, crisp, sharp. Apart from the tag, nobody should be able to tell a tool wrote it.
+
+**Format:** `[TAG][Severity] note`
+- Tags: `[SUBTITLE]` `[NUMBERS]` `[REPEAT]` `[CONTENT CHECK]` `[GRAPHICS]` `[AUDIO-TECH]` `[MODULE]`
+- Severity: `[Must-fix]` (wrong fact or number, mistranslation, broken audio), `[Should-fix]` (readability, clash, repeat), `[Nit]`.
+
+**Rules for the note**
+- One comment per issue, pinned to the exact timecode, posted under the name the user gives (see "Commenter name").
+- **1–2 short sentences, usually under 25 words** after the tag. Hard cap 40 words, only when a calculation needs showing.
+- Say it directly: "Sub says X, audio says Y." Then the fix. No "Issue / Evidence / Fix" headings, no arrows.
+- Put ready-to-paste text in quotes after "Change to" or "Should be". Nothing after it.
+- Keep all the context the editor needs: what's said vs what's shown, the right number, the other timecode. Drop everything else.
+- Quote the Hindi/Marathi only when the point depends on it, and keep it to a few words.
+- For expert facts, ask, don't lecture: "Is 35% right? Most sources say about 40%." Show the maths in one line: "200 × 4 = 800, not 600."
+- Repeats: give the other timecode and which one to cut. "Same point as 4:02. Cut this one."
+- Module findings go on the later video and name the earlier one: "Already covered in 1.2 at 3:40. Cut or shorten here."
+
+**Never use in the note** (these make it look AI-written)
+- Openers and fillers: "It appears", "It seems", "Please note", "Consider", "I noticed", "Great job", "Overall", "This could potentially", "To ensure", "However", "Recommend", "for clarity and consistency", "which may confuse viewers/learners", "detected".
+- Em dashes (—), semicolons, bold, emojis, bullet lists.
+- Restating what the video is about, or explaining why a fix matters when it's obvious.
+
+**Before → after**
+| AI-style (don't) | Human-style (do) |
+|---|---|
+| `[SUBTITLE][Must-fix] The audio says this 1% is salty water (खारा पानी); the subtitle says "freshwater". Poster: Saltwater lakes 0.9%. Fix: "Around 1% is salty water in inland lakes and ponds, which we can't use."` | `[SUBTITLE][Must-fix] Audio says खारा पानी (salty), sub says "freshwater". Change to "About 1% is salty water in lakes and ponds, which we can't use."` |
+| `[NUMBERS][Must-fix] The speaker calculates 200 L/hr × 4 hours = 600 L. However, the correct product is 800 L. This discrepancy may confuse learners.` | `[NUMBERS][Must-fix] 200 L/hr × 4 hrs = 800 L, not 600. Fix it in the sub and the graphic.` |
+| `[REPEAT][Should-fix] The point about drip spacing is repeated here; it was already explained at 4:02. Consider trimming this section to improve flow.` | `[REPEAT][Should-fix] Drip spacing already explained at 4:02. Cut this one.` |
+| `[GRAPHICS][Should-fix] The lower-third title box overlaps the subtitle line, reducing readability.` | `[GRAPHICS][Should-fix] Lower third is sitting on the subs. Move it up a bit.` |
+| `[SUBTITLE][Nit] The sentence begins with a lowercase letter, likely due to a dropped word.` | `[SUBTITLE][Nit] Word missing at the start. Should be "The first step was choosing…"` |
+| `[CONTENT CHECK][Must-fix] The narrator refers to an "electric valve" but the visual clearly shows a manual valve. Please verify with the subject expert.` | `[CONTENT CHECK][Must-fix] He says electric valve but the shot shows a manual one. Change the shot or the line?` |
+| `[AUDIO-TECH][Must-fix] Audio clipping detected (peak -0.2 dBFS) between 2:14 and 2:19.` | `[AUDIO-TECH][Must-fix] Audio clipping from 2:14 to 2:19.` |
+| `[MODULE][Should-fix] This point duplicates content from Video 1.2 (03:40). Recommend removal to avoid redundancy across the module.` | `[MODULE][Should-fix] Same point as 1.2 at 3:40. Cut or shorten here.` |
+
+**Self-check before posting.** Read each note once as the editor would. If it has a banned phrase, an em dash, more than two sentences, or says something the editor can already see, rewrite it shorter.
+
+## Commenter name
+- **Never assume a name.** Before posting anything, ask the user every run: "What name should the comments go under?" Use exactly what they reply. Don't reuse a name from an earlier run without asking.
+- Ask together with the email question (Recipe D step 6), so it's one question, not two. With `post` (no approval step), still ask for the name before the first comment.
+- If the Frame.io session already has a saved name that differs from the one given, change it to the given name before posting.
 
 ## Where it runs and how it's called
 Works anywhere Claude can drive Chrome through the **Claude in Chrome** extension:
@@ -66,13 +101,13 @@ Typical calls (the arguments are free text; read them flexibly):
 - `... report` → also produce a summary document of all findings
 
 ## Workflow
-1. **Read the call; ask only what's missing.** If a link and scope were given, start. If there's no link and no Frame.io tab open, ask for the link. Ask about a module script only for a module review. Default to showing the comment list before posting.
+1. **Read the call; ask only what's missing.** If a link and scope were given, start. The commenter name is always asked before posting (see "Commenter name"). If there's no link and no Frame.io tab open, ask for the link. Ask about a module script only for a module review. Default to showing the comment list before posting.
 2. **Collect audio** for each asset (see Recipes A–B). Run transcription for all videos in parallel; it runs in real time and is silent.
 3. **Collect visuals** (Recipe C): subtitle strips and thumbnails, viewed as contact-sheet screenshots.
 4. **Review** each video against the AI checklist. Zoom into the real frame (seek the player) to confirm anything before reporting it.
 5. **Module pass**: point inventory → cross-video repeats and inconsistencies → compare against the script if provided.
-6. **Show the draft comment list** in chat, grouped by video, then post the approved comments (Recipe D).
-7. **Summary for humans**: counts by tag and severity, top must-fixes, module-level findings, and the human-only checks still pending.
+6. **Show the draft comment list** in chat, grouped by video, one line each: `timecode · exact comment text` (the tag and severity are already in it). The text shown is exactly what gets posted. Run the self-check from "How the comments must read" first, then ask for the commenter name and post the approved comments (Recipe D).
+7. **Summary for humans**: keep it short and plain, like a message to the team. Per video, one line with the count of must-fix and other notes. Then the 3–5 must-fixes that matter most, any module-level findings, and one line on what's still left for Vaishnavi / Akash / Santosh (B-roll, pacing, CC, sign-off). No headings beyond video names, no long tables.
 
 ## Recipes (Claude in Chrome on the Frame.io share page)
 
@@ -123,8 +158,8 @@ Player = the visible `video` whose `src` starts with `blob:https://next.frame.io
 3. Click the "Leave your comment…" box. Zoom in to **check the timecode chip matches**.
 4. Type the comment, then take a screenshot to find the send button (it moves as the text box grows) and click it.
 5. If a draft picked up the wrong timecode, clear it with cmd+a, then BackSpace (ctrl+a does not work there).
-6. The first post asks for a name and email, and Save accepts Adobe's Terms. Name = **Pritam AI**. **Ask the user** which email to use and get their OK on the terms before clicking Save.
-7. At the end, count the posted comments from `document.body.innerText` (look for `#N` and the number of "Pritam AI" entries).
+6. The first post asks for a name and email, and Save accepts Adobe's Terms. **Ask the user** in one message for the commenter name and email, and get their OK on the terms, before clicking Save. Enter the name exactly as given.
+7. At the end, count the posted comments from `document.body.innerText` (look for `#N` and the number of entries under the commenter name used).
 
 ## Style reference (observed in Module 1 — confirm with the team and replace with the official Kropiq style guide)
 - Subtitles: white, rounded sans (Poppins-style) with soft shadow, centred, at most 2 lines. *Blind Spots used a monospace font — inconsistent.*
