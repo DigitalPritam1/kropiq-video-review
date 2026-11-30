@@ -40,3 +40,22 @@ The skill itself is in [`kropiq-video-review/SKILL.md`](kropiq-video-review/SKIL
 If typing `/` doesn't list the skill, start your message with "Use the kropiq-video-review skill:" instead.
 
 Claude always shows the comment list before posting anything on Frame.io.
+
+## Comment style
+
+Each comment keeps a tag and severity at the start so the team can filter, then a short note written like an editor on the team: one or two sentences, with the exact fix in quotes. For example:
+
+```
+[SUBTITLE][Must-fix] Audio says खारा पानी (salty), sub says "freshwater". Change to "About 1% is salty water in lakes and ponds, which we can't use."
+[NUMBERS][Must-fix] 200 L/hr × 4 hrs = 800 L, not 600. Fix it in the sub and the graphic.
+[REPEAT][Should-fix] Drip spacing already explained at 4:02. Cut this one.
+```
+
+## Commenter name
+
+Claude asks you for the commenter name every time, before posting anything, and uses exactly what you type. It never posts under a default name.
+
+## Changelog
+
+- **v2:** human-style comments. Kept the `[TAG][Severity]` prefix, rewrote the note after it to be short and plain, added word limits, a banned-phrase list, before/after examples and a self-check before posting. Commenter name is now asked every run instead of fixed. Shorter draft list and team summary.
+- **v1:** first version.
