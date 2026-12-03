@@ -41,21 +41,37 @@ If typing `/` doesn't list the skill, start your message with "Use the kropiq-vi
 
 Claude always shows the comment list before posting anything on Frame.io.
 
+## What it reviews
+
+Everything the team reviews on a draft: B-roll, graphics (arrows, tables, maps), supers, subtitles, framing, colour, audio, edit, facts, and the master Kropiq treatment. It also tags lines that work as ad copy, reels or quiz questions. What it comments on depends on the draft stage: big things on first drafts, fixes and consistency on second drafts, subtitle polish on final drafts.
+
+The skill folder has:
+- `SKILL.md`: the workflow and comment rules
+- `references/reviewer-playbook.md`: how the team reviews, learned from about 700 real Frame.io comments across How to Start Farming, Tomato, Capsicum and Irrigation
+- `references/treatment.md`: the master Kropiq treatment (https://f.io/nG5bv4rg), now used for every product
+- `references/feedback-log.md`: the team's ratings of past AI comments
+- `references/recipes.md`: the technical methods in Chrome
+
 ## Comment style
 
-Each comment keeps a tag and severity at the start so the team can filter, then a short note written like an editor on the team: one or two sentences, with the exact fix in quotes. For example:
+Each comment starts with a tag and severity so the team can filter, then a short, specific note in the team's own style. For example:
 
 ```
-[SUBTITLE][Must-fix] Audio says खारा पानी (salty), sub says "freshwater". Change to "About 1% is salty water in lakes and ponds, which we can't use."
-[NUMBERS][Must-fix] 200 L/hr × 4 hrs = 800 L, not 600. Fix it in the sub and the graphic.
-[REPEAT][Should-fix] Drip spacing already explained at 4:02. Cut this one.
+[B-ROLL][Must-fix] He's talking about grapes for 40 s with no visuals. Use our grape harvest B-roll, the best-looking ones.
+[TREATMENT][Should-fix] Put these costs in the table page (ref 0:54) instead of supers one by one.
+[CONTENT CHECK][Should-fix] Netafim was founded in 1965, so 1964 looks off. SJ to confirm.
 ```
 
 ## Commenter name
 
-Claude asks you for the commenter name every time, before posting anything, and uses exactly what you type. It never posts under a default name.
+Claude asks you for the commenter name every time, before posting anything, and uses exactly what you type.
+
+## Improving it
+
+When the team rates the AI comments, add the ratings to `references/feedback-log.md`. New patterns go into `references/reviewer-playbook.md`.
 
 ## Changelog
 
-- **v2:** human-style comments. Kept the `[TAG][Severity]` prefix, rewrote the note after it to be short and plain, added word limits, a banned-phrase list, before/after examples and a self-check before posting. Commenter name is now asked every run instead of fixed. Shorter draft list and team summary.
+- **v3:** full review like the team does, not just subtitles. Learned from real reviewer comments in 4 courses and Akash's ratings. Added the master Kropiq treatment, draft-stage rules, B-roll/graphics/frame/CC/audio/SFX checks, repurposing tags, an overall 00:00 comment, and new tags. Dropped Nit comments before final drafts and module-order suggestions.
+- **v2:** human-style comments, `[TAG][Severity]` prefix kept, commenter name asked every run.
 - **v1:** first version.
