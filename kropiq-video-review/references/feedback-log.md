@@ -20,3 +20,6 @@ Akash rated AI comments from the Irrigation course (Module 1) on 3 Dec 2026. Use
 4. Fact checks are gold: give the correct figure, why, and who should confirm.
 5. Every video needs B-roll, graphics, frame, CC, audio and treatment checks, not only subtitles.
 6. A comment that just restates a rule without saying exactly what to do at this timecode is "generic". Name the B-roll, the text, the arrow, the element.
+
+## Direction from Pritam (11 Dec 2026)
+- Shoot notes are only context and direction. Santosh has his own touch and never speaks like the notes. Don't compare his lines to the notes or treat the notes as the final word. Comments should still read like the team's own Frame.io comments.
