@@ -29,17 +29,18 @@ Arguments are free text, read them flexibly:
 - `video: WATER SOURCES` / `videos: 1,3`: only those
 - `draft: first|second|final`: set the draft stage if the file name doesn't say
 - `module` / `module-only`: include, or only run, the cross-video check
-- `script attached` / `curriculum attached`: compare against it
+- `script attached` / `curriculum attached` / shoot notes link: use it as reference (see "Shoot notes and scripts")
 - `lang: marathi`: `mr-IN` speech recognition (default `hi-IN`)
 - `focus: broll,supers`: only those areas
 - `no-post`: report only. `post`: skip the approval step (still asks for the name)
 - `report`: also produce a summary document
 
 ## Workflow
-1. **Read the call and set the stage.** Get the draft stage from the file name ("First Draft", "Second Draft", "THIRD Draft") or the `draft:` argument. If neither says, treat it as a first draft. The stage decides what to comment on (step 5). Ask for the link only if there is none and no Frame.io tab is open.
-2. **Load the treatment.** Open the treatment reference (Recipe I) and keep the reference frames. Read `treatment.md`.
-3. **Collect** for each video: audio (A), transcript (B), subtitle strips and thumbnails (C). Run transcription for all videos in parallel. Read existing comments on the asset (from the comments panel text) so you don't duplicate what a reviewer has already said, and on a second or third draft, so you can check whether earlier comments were fixed.
-4. **Analyse** each video with these maps:
+1. **List every video first.** Frame.io's folder grid loads lazily and can show fewer cards than the folder has (M5 showed 7 of 13). Open one asset and use the "N of M" counter and Previous/Next to reach all of them. Step one asset per tool call: long loops time out.
+2. **Read the call and set the stage.** Get the draft stage from the file name ("First Draft", "Second Draft", "THIRD Draft") or the `draft:` argument. If neither says, treat it as a first draft. The stage decides what to comment on (step 6). Ask for the link only if there is none and no Frame.io tab is open.
+3. **Load the treatment.** Open the treatment reference (Recipe I) and keep the reference frames. Read `treatment.md`.
+4. **Collect** for each video: audio (A), transcript (B), subtitle strips and thumbnails (C). Run transcription for all videos in parallel. Read existing comments on the asset (from the comments panel text) so you don't duplicate what a reviewer has already said, and on a second or third draft, so you can check whether earlier comments were fixed.
+5. **Analyse** each video with these maps:
    - Shot map, B-roll gaps, frame play, repeats (E)
    - Colour (F)
    - Audio levels, SFX, BGM (G)
@@ -49,7 +50,7 @@ Arguments are free text, read them flexibly:
    - Facts and numbers, verified against sources (N)
    - Transcript: fumbles, repeated lines, subtitle accuracy
    Confirm every finding by seeking the player to that time and looking, before you write it.
-5. **Decide what to comment on, by stage:**
+6. **Decide what to comment on, by stage:**
 
    | Stage | Comment on | Don't comment on |
    |---|---|---|
@@ -58,11 +59,18 @@ Arguments are free text, read them flexibly:
    | Final draft | Subtitle polish: capitals, full stops, commas, question marks, a missing word. Anything still broken from earlier drafts. | New structural ideas |
 
    Never comment on: the order of videos in a share or module, overlaps that last under a second during the wipe or an animation, or personal taste where the treatment already decides.
-6. **Write the comments** (rules below). Add one overall comment at `00:00:00:00` with the 3–6 themes that apply to the whole video, the way the team does ("Consolidated comments for this video…").
-7. **Module pass** (when asked or for a full share): point inventory per video, then flag a point repeated in another video, a number used differently across videos, a recap that misses sections, a B-roll reused across videos of the same module, and a video whose CC or treatment looks different from the others. Put each on the later video, naming the earlier one and its time.
-8. **Show the draft list** in chat grouped by video: `timecode · exact comment`. What's shown is exactly what gets posted.
-9. **Ask for the commenter name**, then post the approved comments (Recipe D).
-10. **Summary for the team**: a short message. Per video, the number of must-fix and should-fix comments. The 3–5 must-fixes that matter most. Facts sent for SJ/PP to confirm. Anything the AI couldn't check (e.g. "couldn't hear the SFX clearly, please check by ear"). No long tables.
+7. **Write the comments** (rules below). Add one overall comment at `00:00:00:00` with the 3–6 themes that apply to the whole video, the way the team does ("Consolidated comments for this video…").
+8. **Module pass** (when asked or for a full share): point inventory per video, then flag a point repeated in another video, a number used differently across videos, a recap that misses sections, a B-roll reused across videos of the same module, and a video whose CC or treatment looks different from the others. Put each on the later video, naming the earlier one and its time.
+9. **Show the draft list** in chat grouped by video: `timecode · exact comment`. What's shown is exactly what gets posted.
+10. **Ask for the commenter name**, then post the approved comments (Recipe D).
+11. **Summary for the team**: a short message. Per video, the number of must-fix and should-fix comments. The 3–5 must-fixes that matter most. Facts sent for SJ/PP to confirm. Anything the AI couldn't check (e.g. "couldn't hear the SFX clearly, please check by ear"). No long tables.
+
+## Shoot notes and scripts
+Shoot notes (e.g. Drive "TPIC Shoot Notes / Module N Shoot Note") are context, not a script. Santosh never reads them. He explains in his own words, his own order and his own examples, and that's what the team wants.
+- Use them for: what each video is meant to cover, the direction and framing planned for a section (e.g. "Santosh shows every sprinkler in his hand"), the intended visuals, and figures to fact-check against.
+- Flag only when it matters to the learner: a key point from the notes that's missing and leaves a gap, a number he says that contradicts the notes (fact-check it, ask SJ), or a planned demo/visual that never made it into the edit.
+- Never flag that he worded something differently, changed the order, skipped a minor line, or added his own story. Never quote the notes as "the correct line".
+- Read them with mobilebasic (`/document/d/<id>/mobilebasic` + get_page_text). Export URLs are blocked by CORS.
 
 ## What to look for, area by area
 The full rules with real examples are in `reviewer-playbook.md` section 3. The short version:
