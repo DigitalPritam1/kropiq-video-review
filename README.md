@@ -51,6 +51,7 @@ The skill folder has:
 - `references/treatment.md`: the master Kropiq treatment (https://f.io/nG5bv4rg), now used for every product
 - `references/feedback-log.md`: the team's ratings of past AI comments
 - `references/recipes.md`: the technical methods in Chrome
+- `references/real-comments/`: the full raw reviewer comments per course (only in the private copy of the skill, not in this public repo)
 
 ## Comment style
 
@@ -71,6 +72,8 @@ Claude asks you for the commenter name every time, before posting anything, and 
 When the team rates the AI comments, add the ratings to `references/feedback-log.md`. New patterns go into `references/reviewer-playbook.md`.
 
 ## Changelog
+
+- **v3.1:** added checks for audio and visual glitches (clicks, cut-off words, level jumps, black/frozen frames, jump cuts), context (visuals that contradict him, wrong setting or stage, unexplained terms) and facts verified against sources with web search. Playbook rebuilt from all 237 comment exports (about 2,900 comments), including the full Capsicum course: CC reference frames, course-wide text placement, case-study rules, mobile readability, scientific formatting, PAN shots, standard trims.
 
 - **v3:** full review like the team does, not just subtitles. Learned from real reviewer comments in 4 courses and Akash's ratings. Added the master Kropiq treatment, draft-stage rules, B-roll/graphics/frame/CC/audio/SFX checks, repurposing tags, an overall 00:00 comment, and new tags. Dropped Nit comments before final drafts and module-order suggestions.
 - **v2:** human-style comments, `[TAG][Severity]` prefix kept, commenter name asked every run.
