@@ -73,6 +73,8 @@ When the team rates the AI comments, add the ratings to `references/feedback-log
 
 ## Changelog
 
+- **v3.2:** shoot notes and scripts are context only (never compare Santosh's wording to them). List every video via the asset counter, since the folder grid can hide some.
+
 - **v3.1:** added checks for audio and visual glitches (clicks, cut-off words, level jumps, black/frozen frames, jump cuts), context (visuals that contradict him, wrong setting or stage, unexplained terms) and facts verified against sources with web search. Playbook rebuilt from all 237 comment exports (about 2,900 comments), including the full Capsicum course: CC reference frames, course-wide text placement, case-study rules, mobile readability, scientific formatting, PAN shots, standard trims.
 
 - **v3:** full review like the team does, not just subtitles. Learned from real reviewer comments in 4 courses and Akash's ratings. Added the master Kropiq treatment, draft-stage rules, B-roll/graphics/frame/CC/audio/SFX checks, repurposing tags, an overall 00:00 comment, and new tags. Dropped Nit comments before final drafts and module-order suggestions.
