@@ -1,8 +1,8 @@
 # How the Kropiq team actually reviews
 
-Learned from 64 Frame.io comment exports (about 700 comments) in four courses: How to Start Farming (HTSF), Tomato Farming Business Course (TFBC), Capsicum Farming Business Course (CFBC) and The Profitable Irrigation Course (TPIC). Reviewers include Santosh (host and subject expert, "SJ"), Akash, Vaishnavi and a few others. "PP" is the other expert they confirm facts with. Editors include Kiran, Lokjeet and Surabhi's team.
+Learned from 237 Frame.io comment exports (about 2,900 comments) in four courses: How to Start Farming (HTSF), Tomato Farming Business Course (TFBC), Capsicum Farming Business Course (CFBC) and The Profitable Irrigation Course (TPIC). Reviewers include Santosh (host and subject expert, "SJ"), Akash, Vaishnavi and a few others. "PP" is the other expert they confirm facts with. Editors include Kiran, Lokjeet and Surabhi's team.
 
-Source: Drive folder "Frame.io_Comments_15_projects". The other 11 folders there (Disease & Pest Series, Podcast, Maativerse and so on) can be mined the same way later.
+Source: Drive folder "Frame.io_Comments_15_projects". The raw comments are saved in `real-comments/`, one file per course. The other 11 folders there (Disease & Pest Series, Podcast, Maativerse and so on) can be mined the same way later.
 
 ## 1. What they spend comments on
 Rough share of comments in the sample. This is the priority order for the AI too.
@@ -109,6 +109,41 @@ Reviewers tag moments that can be reused. The AI should do the same, briefly:
 - `Short/reel material`: a self-contained story or tip.
 - `Quiz material`: a fact or number that makes a good quiz question.
 
+## 3b. More rules from the full pull (all 237 exports)
+These come mostly from the Capsicum course (133 exports, modules 0–9), which the first pass hadn't reached.
+
+**Colour has a reference.** Every course fixes a "sample" or "finalised template" frame for Santosh's look (for HTSF it's module 6.2: "best CC among all the videos, use it as a reference"). Most CC comments are "doesn't match the sample". Typical problems: face glowing, soft or not sharp, red or yellow face, too white, background grass unnatural, crop too dark green, B-roll greyish. When reviewing, compare against the course's reference video, not against your own taste.
+
+**Text placement is a course-wide system.**
+- Listicles sit at the same height in every module ("again the listicles are placed too low… keep it uniform across modules").
+- If one point comes as a lone super and the rest as a listicle, that's wrong: put it in the list.
+- No supers on B-roll. Supers not too close to subtitles.
+- Do's and Don'ts stay on screen together, each with its own title, and the list appears point by point with the audio.
+- A recap is one list on one side, points one by one, no bullets mixed with one-liners ("follow recap SOP").
+- Heading in one colour, content in another, numbering consistent; combinations (e.g. biologicals) in the same colour across modules.
+- Not every point is a do or a don't: a neutral fact gets a normal (orange) super, not a green tick.
+- Ordering of list items must match the order he says them.
+
+**Custom titles.** Do's & Don'ts videos and case studies each get a custom title ("Farm Setup: Do's & Don'ts", "Case Study: Sagar's Turnaround Story"). The welcome module has no title slide. Titles follow the curriculum sheet; check it when a title and the topic don't match.
+
+**Case studies are stories.** Close frames, 2–3 B-rolls at most, old personal photos, no technical text supers, let Santosh stay on screen between images, remove repeated images.
+
+**Mobile readability.** "Imagine a 50-year-old learner on an Android phone with 80% eyesight." Highlights on reports and tables must be big, zoomed in, yellow, one row at a time; tiny arrows and subtle edits get flagged; test on 2–3 phones.
+
+**Scientific and unit formatting.** pH (never PH), species names in italics with genus capitalised, fertiliser grades written right (12:61:00, 0:0:50, 18:46:00), one spelling of a term across the course (Mycorrhizae, coco peat), British English (labour, colour), units written properly (kg/cm², LPH, ₹2,000–2,500 per bundle, ₹1.70–1.80 as a range, ranges where he gives ranges, no space in lakh/acre).
+
+**Show the real thing, from the right source.** Seed variety images from the company's own site (Syngenta Indra, Intruder…), soil and water test reports on screen (Santosh's own, with lab names cropped out), website screenshots (CIB), label-claim close-ups for PHI, xylem/phloem labelled diagram before the definition, deficiency photos next to each nutrient. Wrong pictures get caught fast: bamboo shown as sugarcane, transplanting shown as sowing, tomato nursery in a capsicum course, insect net called a windbreak, tomato purée for ketchup, thrips that aren't thrips.
+
+**PAN shots after each operation.** After ploughing, rotavating, drip laying, mulching, staking, plantation: a wide or drone shot of the ready field, held long enough. This is asked for again and again.
+
+**B-roll timing.** Let 2 s of Santosh's natural action play, then cut to B-roll. Increase B-roll duration. Slow-mo for wide shots. Use the team's own new shoots (iPhone shots, Bafna Farms, Purandar Highlands) before old ones.
+
+**Trims they always ask for.** "Main aapko batane/dikhane ki koshish karta hu", instructing the tractor driver, clearing his throat, double takes, lines he repeats, lines that cause confusion ("variety" vs "seed").
+
+**Content errors they catch** (the AI should catch these too): a super that says something different from the audio (4–6 said, 3–4.5 written), wrong product for a disease (mancozeb for powdery mildew), wrong organism type (Bacillus subtilis is a bacterium), wrong dose (streptocycline), wrong company for a variety, false definitions (varieties are not seeds), misleading claims ("live demo" for a recorded shoot), and B-roll that teaches a wrong practice (single bamboo staking, spraying without gear, small pump on big plants).
+
+**Light modules look different.** Bonus or wrap-up modules should be gamified and lighter, not the same bullets as the core modules.
+
 ## 4. How they write
 - Short and direct. Often one line. Often in Hinglish or Marathi. They name the fix, not the problem.
 - Specific: "add the reaper broll", "use sugarcane harvesting B-roll — you should have this in the B-roll bank."
@@ -118,6 +153,8 @@ Reviewers tag moments that can be reused. The AI should do the same, briefly:
 - One overall comment at 00:00:00:00 for themes that apply to the whole video.
 
 ## 5. Representative real comments (keep this voice)
+More in `real-comments/`, course by course.
+
 - `00:01:59:00` HTSF 1.1: Again, the text should be in bullets rather than sentences. Full lines in uppercase are hard to read. Use EMPLOYMENT OPPORTUNITIES with a graphic element, left or right of the host as per the treatment.
 - `00:01:10:15` HTSF 0.1: This is the most important word, business. Add a B-roll of Santosh during harvesting, not just a pile of produce.
 - `00:02:04:02` TFBC 3.4: Show height and width on the bed with arrows. For the course this is mandatory.

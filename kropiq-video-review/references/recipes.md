@@ -95,3 +95,36 @@ The team keeps Frame.io comment exports as `.txt` files in Drive (folder "Frame.
 - On any `drive.google.com` page, load each file's `/file/d/<id>/preview` in a hidden same-origin iframe, wait until its `body.innerText` stops growing, and store the text on `window`.
 - Strip URLs and `?&=` characters, put the combined text in a full-page `<article>`, and read it with `get_page_text` (about 40,000 characters per read).
 Then add new patterns to `reviewer-playbook.md`.
+
+## L. Glitch detection (visual and audio)
+**Visual**, from the player at 0.1–0.2 s steps around every cut (cuts = big 32×18 diff between neighbouring samples in Recipe C), plus a full pass at 0.5 s:
+- Black or flash frame: mean luminance under 4% or over 96% for one or two samples that differ from both sides.
+- Frozen frame: identical frames (64×36 diff < 1) for more than 1 s while the audio has speech and the shot should be moving.
+- Jump inside a B-roll: a big diff between two samples with no cut expected (same shot before and after).
+- Duplicated or dropped frames: two identical samples followed by a large jump.
+- Flickering or popping super: a super present, absent, present within 0.5 s.
+Seek to each candidate and look before reporting it.
+
+**Audio**, on the decoded buffer:
+- Click or pop: a sample-to-sample jump larger than 0.3 (full scale 1.0) or a 1–5 ms spike 12 dB above the surrounding 50 ms. Check especially within 100 ms of every cut.
+- Cut-off word: speech energy ending abruptly (RMS dropping over 20 dB in under 10 ms) exactly at a cut, or the transcript showing half a word there.
+- Level jump or dip at a cut: the 1 s RMS before and after a cut differs by more than 4 dB while he's still talking.
+- Dropout: under -60 dBFS for 30–500 ms in the middle of speech.
+- Noise: in pauses between sentences, a noise floor above -50 dBFS, a steady hum peak at 50/100 Hz (FFT), or hiss above 6 kHz that isn't in other videos of the course.
+- Doubled word: the same word twice in the transcript within 0.5 s across a cut.
+Listen to the spot in the real player (captureStream + AnalyserNode for a few seconds) before reporting. If you can't be sure, put it in the summary as "please check by ear at 2:14" instead of posting.
+
+## M. Context check
+For each 10–15 s of transcript, list what he's talking about (crop, tool, place, stage, number, term), then look at what's on screen at that time (shot map + thumbnails):
+- Shot shows something different from what he names → `[CONTENT CHECK][Must-fix]`.
+- Wrong setting or stage (open field vs shade net vs polyhouse, nursery vs harvest, season) → `[B-ROLL]`.
+- On-screen number differs from the spoken one → `[CONTENT CHECK][Must-fix]`.
+- First mention of a technical term, abbreviation or scheme without a definition super or a visual → `[SUPER]` with a ready one-line definition.
+- A point he starts and doesn't finish, or a trim that makes the next line not follow → `[EDIT]`.
+
+## N. Fact verification
+1. List every factual claim and number from the transcript, supers and graphics (with timecode).
+2. Recompute every calculation.
+3. For each claim that isn't common knowledge or Santosh's own experience, run a web search and prefer government (ICAR, NHB, APEDA, state agriculture departments, PIB), university/KVK, FAO, or the company's own site.
+4. Comment only when the claim is wrong or doubtful. Give the correct figure, the source in a few words, and "SJ to confirm" (or PP for that course).
+5. Santosh's own numbers (his costs, his yield, his farm) are not "wrong" when they differ from averages. If they look unusual, ask, don't correct: "Is ₹19 lakh from 2 acres right? Looks high for ginger. SJ to confirm."
