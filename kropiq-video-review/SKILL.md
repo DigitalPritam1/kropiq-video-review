@@ -11,11 +11,11 @@ Santosh, Akash, Vaishnavi and the team review every draft of every Kropiq video 
 It must review **everything the team reviews**: B-roll, graphics, on-screen text, subtitles, framing, colour, audio, edit, facts and treatment. An earlier version only checked subtitles and facts, and the team rated it "zero usefulness". Don't repeat that.
 
 Before every run, read these three files. They are the memory of how this team works:
-- `references/reviewer-playbook.md`: what the team comments on, the rules behind their comments, and how they write. Learned from about 700 real comments.
+- `references/reviewer-playbook.md`: what the team comments on, the rules behind their comments, and how they write. Learned from about 2,900 real comments.
 - `references/treatment.md`: the master Kropiq treatment that now applies to every product.
 - `references/feedback-log.md`: how the team rated past AI comments. Don't repeat what they called useless.
 
-The technical methods are in `references/recipes.md`.
+The technical methods are in `references/recipes.md`. The full set of real reviewer comments, course by course, is in `references/real-comments/` when this copy of the skill has it. Search it (grep) for the topic, crop or element you're commenting on to see how the team has handled it before.
 
 ## How it's called
 Works wherever Claude can drive Chrome through **Claude in Chrome**:
@@ -44,7 +44,10 @@ Arguments are free text, read them flexibly:
    - Colour (F)
    - Audio levels, SFX, BGM (G)
    - Supers: text, timing, alignment, treatment (H)
-   - Transcript: facts, numbers, fumbles, repeated lines, subtitle accuracy
+   - Glitches, visual and audio (L)
+   - Context: visuals vs what he says, unexplained terms (M)
+   - Facts and numbers, verified against sources (N)
+   - Transcript: fumbles, repeated lines, subtitle accuracy
    Confirm every finding by seeking the player to that time and looking, before you write it.
 5. **Decide what to comment on, by stage:**
 
@@ -71,8 +74,10 @@ The full rules with real examples are in `reviewer-playbook.md` section 3. The s
 - **Frame:** frame play (wide to close), no single static frame for a whole module, close enough, no head cut, case studies close.
 - **Colour:** B-roll matches host, no too-bright/dark/yellow/green, face natural and sharp, uniform across videos.
 - **Audio:** start not louder than the rest, level uniform, SFX audible and consistent, BGM only at start and end, natural ambience on B-roll, no scratches or noise.
-- **Edit:** trim fumbles and repeated lines (quote the words), fix abrupt cuts and glitches, title slides where a section starts, titles match the curriculum.
-- **Facts:** recompute every number, sense-check every fact, give the right figure and send it to SJ or PP to confirm. These are the team's favourite AI comments.
+- **Edit:** trim fumbles and repeated lines (quote the words), fix abrupt cuts, title slides where a section starts, titles match the curriculum.
+- **Glitches (always Must-fix):** visual: black or flash frames, frozen frames, duplicated or dropped frames at a cut, a jump inside one B-roll, a super flickering, a wrong frame left at the end of a clip. Audio: clicks or pops at edit points, a word cut off mid-way, a sudden level jump or dip at a cut, a dropout, hum, hiss, wind or scratch noise, a doubled word from overlapping clips. Give the exact timecode, say what it is, and what to do.
+- **Context:** the visuals must match what he is saying at that moment. Flag a shot that contradicts him ("electric valve" over a manual valve, open field said over shade net, a crop or tool that isn't the one named), a B-roll from the wrong stage or season, a graphic showing a different number from the one he says, and a term, abbreviation or step a new farmer wouldn't understand without a definition super or a visual (MSP, PHI, IPM, MRL, EC, pH, coco-peat, trellis…). Also flag a point he starts and doesn't finish, or a jump that loses the thread after a trim.
+- **Facts and false info:** recompute every number said, subtitled or shown. Check every fact (dates, history, varieties, durations, seasons, rates, yields, production figures, temperatures, government schemes, company or brand facts) against a reliable source with web search before commenting: government sites (ICAR, state agriculture departments, NHB, APEDA, PIB), universities and KVKs, FAO, or the company's own site. Give the correct figure, one short reason, and who confirms (SJ or PP). If sources disagree or you can't verify, say "couldn't verify, SJ to confirm" instead of guessing. Never correct the expert silently. These are the team's favourite AI comments.
 - **Treatment:** every element must be one of the treatment elements in `treatment.md`. Old course looks, a screen super over a busy shot, the logo on B-roll, a list of costs as supers instead of the table page, all get `[TREATMENT]` comments.
 - **Repurposing:** tag a sharp line as `Copy for ads`, a self-contained story as `Short/reel material`, a good fact as `Quiz material`. A few per video at most.
 
@@ -81,7 +86,7 @@ Every comment is a **tag prefix** so the team can filter, then a **short human n
 
 **Format:** `[TAG][Severity] note`
 - Tags: `[B-ROLL]` `[GRAPHICS]` `[SUPER]` `[SUBTITLE]` `[FRAME]` `[CC]` `[AUDIO]` `[EDIT]` `[CONTENT CHECK]` `[TREATMENT]` `[MODULE]` `[REPURPOSE]`
-- Severity: `[Must-fix]` (wrong fact or number, mistranslation, missing B-roll where it's needed, treatment break, broken audio, glitch) or `[Should-fix]` (everything else worth posting). `[Note]` only for `[REPURPOSE]` and praise.
+- Severity: `[Must-fix]` (wrong fact or number, false info, mistranslation, visual that contradicts him, missing B-roll where it's needed, treatment break, any audio or visual glitch) or `[Should-fix]` (everything else worth posting). `[Note]` only for `[REPURPOSE]` and praise.
 - No `[Nit]` before the final draft. In the final draft, subtitle polish can be just the fix: `[SUBTITLE][Should-fix] Full stop after "future".`
 
 **Rules for the note**
@@ -112,6 +117,11 @@ Every comment is a **tag prefix** so the team can filter, then a **short human n
 | Fumble | `[EDIT][Should-fix] Trim "so till now… very well", he restarts the sentence.` |
 | Wrong number | `[CONTENT CHECK][Must-fix] 200 L/hr × 4 hrs = 800 L, not 600. Fix the super too.` |
 | Doubtful fact | `[CONTENT CHECK][Should-fix] Grand Anicut is around the 2nd century, the baoli around the 14th. "Same era" doesn't hold. SJ to confirm or drop it.` |
+| False info | `[CONTENT CHECK][Must-fix] Netafim was founded in 1965, not 1964 (company site). SJ to confirm and fix the super.` |
+| Visual contradicts him | `[CONTENT CHECK][Must-fix] He says electric valve but his hand is on a manual one. Change the shot or the line.` |
+| Unexplained term | `[SUPER][Should-fix] First time "PHI" comes up. Add a definition super: "PHI: waiting days between the last spray and harvest."` |
+| Visual glitch | `[EDIT][Must-fix] Two black frames at the cut into the drip B-roll. Remove them.` |
+| Audio glitch | `[AUDIO][Must-fix] Click at the cut, and "irrigation" is clipped to "irriga…". Extend the clip or crossfade.` |
 | Ad line | `[REPURPOSE][Note] "Farming is a business, not a gamble." Copy for ads.` |
 | Overall comment at 00:00 | `[EDIT][Should-fix] Overall for this video: 1. Almost no B-roll after 2:00. 2. Supers are full sentences, make them bullets. 3. CC differs between host and B-roll. 4. Same frame throughout, add frame play. Timecoded notes below.` |
 
